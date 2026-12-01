@@ -1,1 +1,302 @@
-seven
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~
+$
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~
+$ git config --global --list
+user.name=anishjkumar25-lab
+user.email=anishjkumar25@gmail.com
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~
+$ mkdir lab1
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~
+$ cd lab1
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1
+$ echo "hi" > one.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1
+$ git add .
+fatal: not a git repository (or any of the parent directories): .git
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1
+$ git add .
+fatal: not a git repository (or any of the parent directories): .git
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1
+$ git init
+Initialized empty Git repository in C:/Users/4JD25CS016/lab1/.git/
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git init
+Reinitialized existing Git repository in C:/Users/4JD25CS016/lab1/.git/
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git add .
+warning: in the working copy of 'one.txt', LF will be replaced by CRLF the next time Git touches it
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git commit -m "initial commit"
+[master (root-commit) b586a63] initial commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 one.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git remote add origin https://github.com/anishjkumar25-lab/lab11.git
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git push -u origin master
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 215 bytes | 215.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/anishjkumar25-lab/lab11.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git checkout -b bug
+Switched to a new branch 'bug'
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (bug)
+$ echo "hi" > two.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (bug)
+$ git add .
+warning: in the working copy of 'two.txt', LF will be replaced by CRLF the next time Git touches it
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (bug)
+$ git commit -m "second commit"
+[bug 0fb84f4] second commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 two.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (bug)
+$ git checkout master
+Switched to branch 'master'
+Your branch is up to date with 'origin/master'.
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git merge bug
+Updating b586a63..0fb84f4
+Fast-forward
+ two.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 two.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ echo "third file content" > three.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git add .
+warning: in the working copy of 'three.txt', LF will be replaced by CRLF the next time Git touches it
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git stash save "unfiuninshed work"
+Saved working directory and index state On master: unfiuninshed work
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git stash list
+stash@{0}: On master: unfiuninshed work
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git stash pop
+On branch master
+Your branch is ahead of 'origin/master' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   three.txt
+
+Dropped refs/stash@{0} (a421e811ec226432761a7517caab4dd3c7934b0a)
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git stash list
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git stash save "unfiuninshed work"
+Saved working directory and index state On master: unfiuninshed work
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ echo "fourth" > four.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git add .
+warning: in the working copy of 'four.txt', LF will be replaced by CRLF the next time Git touches it
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git stash save "unfiuninshed work 2"
+Saved working directory and index state On master: unfiuninshed work 2
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git stash list
+stash@{0}: On master: unfiuninshed work 2
+stash@{1}: On master: unfiuninshed work
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git pop
+git: 'pop' is not a git command. See 'git --help'.
+
+The most similar command is
+        repo
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git stash pop
+On branch master
+Your branch is ahead of 'origin/master' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   four.txt
+
+Dropped refs/stash@{0} (4ae1f62f460c1e90b73c49b2001e54825f1a7a58)
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git stash pop
+On branch master
+Your branch is ahead of 'origin/master' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   four.txt
+        new file:   three.txt
+
+Dropped refs/stash@{0} (82c083fed7987c1109ee002b92ccc1bd8c4d7119)
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git clone https://github.com/anishjkumar25-lab/lab11.git
+Cloning into 'lab11'...
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 3 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (3/3), done.
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git push -u origin master
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (2/2), 239 bytes | 239.00 KiB/s, done.
+Total 2 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/anishjkumar25-lab/lab11.git
+   b586a63..0fb84f4  master -> master
+branch 'master' set up to track 'origin/master'.
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git commit -m "four"
+[master 2a1890e] four
+ 2 files changed, 2 insertions(+)
+ create mode 100644 four.txt
+ create mode 100644 three.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git push -u origin master
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (4/4), 335 bytes | 335.00 KiB/s, done.
+Total 4 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/anishjkumar25-lab/lab11.git
+   0fb84f4..2a1890e  master -> master
+branch 'master' set up to track 'origin/master'.
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ echo "six" > six.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git add .
+warning: in the working copy of 'six.txt', LF will be replaced by CRLF the next time Git touches it
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git commit -m "six"
+[master c9f74f9] six
+ 1 file changed, 1 insertion(+)
+ create mode 100644 six.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git push -u origin master
+To https://github.com/anishjkumar25-lab/lab11.git
+ ! [rejected]        master -> master (fetch first)
+error: failed to push some refs to 'https://github.com/anishjkumar25-lab/lab11.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git fetch origin
+remote: Enumerating objects: 4, done.
+remote: Counting objects: 100% (4/4), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (3/3), 918 bytes | 65.00 KiB/s, done.
+From https://github.com/anishjkumar25-lab/lab11
+   2a1890e..b48e86b  master     -> origin/master
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git rebase origin/master
+Successfully rebased and updated refs/heads/master.
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git push -u origin master
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 266 bytes | 266.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/anishjkumar25-lab/lab11.git
+   b48e86b..1f04d1a  master -> master
+branch 'master' set up to track 'origin/master'.
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git checkout -b bugs2
+Switched to a new branch 'bugs2'
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (bugs2)
+$ echo "seven" > seven.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (bugs2)
+$ git add .
+warning: in the working copy of 'seven.txt', LF will be replaced by CRLF the next time Git touches it
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (bugs2)
+$ git commit -m "added 7th file"
+[bugs2 0911ac5] added 7th file
+ 1 file changed, 1 insertion(+)
+ create mode 100644 seven.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (bugs2)
+$ git checkout master
+Switched to branch 'master'
+Your branch is up to date with 'origin/master'.
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git merge bugs2 --no-ff -m "this is a merge commit"
+Merge made by the 'ort' strategy.
+ seven.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 seven.txt
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
+$ git push -u origin master
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (4/4), 359 bytes | 359.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 1 local object.
+To https://github.com/anishjkumar25-lab/lab11.git
+   1f04d1a..0d64007  master -> master
+branch 'master' set up to track 'origin/master'.
+
+4JD25CS016@DESKTOP-Q5FHF64 UCRT64 ~/lab1 (master)
